@@ -1,0 +1,11 @@
+.claude/
+.vscode/
+.idea/
+*.suo
+*.ntvsca
+*.ntvs_analysis.dat
+*.user
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

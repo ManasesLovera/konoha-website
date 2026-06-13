@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ninja Tools Market – Konoha Food & Drinks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #FF6B00;
+      --cyan: #00E5FF;
+      --text-primary: #F5F5F7;
+      --text-secondary: #8E8E93;
+      --text-accent: #FFB86A;
+      --card: #12161FCC;
+      --surface: #151923;
+      --border: #3A3F52;
+    }
+
+    html, body { height: 100%; background: #0B0C11; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, #0B0C11 0%, #171A22 100%);
+    }
+
+    .screen {
+      width: 1440px;
+      min-height: 1080px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #0B0C11 0%, #171A22 100%);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Neon streaks */
+    .streak { position: absolute; border-radius: 999px; pointer-events: none; }
+    .streak-a { width: 540px; height: 6px; background: #FF6B00AA; top: 86px; left: 180px; filter: blur(40px); }
+    .streak-b { width: 420px; height: 4px; background: #00E5FF88; top: 162px; left: 760px; transform: rotate(-8deg); filter: blur(34px); }
+    .streak-c { width: 360px; height: 5px; background: #FF2A4B66; top: 796px; left: 914px; transform: rotate(7deg); filter: blur(42px); }
+    .streak-d { width: 500px; height: 4px; background: #FFB34755; top: 908px; left: 236px; transform: rotate(-5deg); filter: blur(46px); }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 272px;
+      flex-shrink: 0;
+      background: #11141CCF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-section { display: flex; flex-direction: column; gap: 10px; }
+    .brand-eyebrow { font-size: 12px; font-weight: 600; color: var(--text-accent); letter-spacing: 0.12em; }
+    .brand-title {
+      font-family: 'Anton', sans-serif; font-size: 36px; line-height: 0.92;
+      color: var(--text-primary);
+    }
+    .brand-copy { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+
+    .live-pulse {
+      background: #191D28;
+      border: 1px solid #FF6B00AA;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .pulse-header { display: flex; justify-content: space-between; align-items: center; }
+    .pulse-label { font-size: 12px; font-weight: 600; color: var(--text-accent); letter-spacing: 0.12em; }
+    .pulse-count { font-size: 12px; color: var(--text-primary); }
+    .pulse-copy { font-size: 14px; color: var(--text-primary); line-height: 1.4; }
+
+    .nav-section { display: flex; flex-direction: column; gap: 8px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px; cursor: pointer;
+      font-size: 14px; transition: all 0.2s; border: 1px solid transparent;
+    }
+    .nav-item.active { background: #FF6B001C; border-color: #FF6B00AA; color: #fff; font-weight: 700; }
+    .nav-item.inactive { background: transparent; border-color: #232734; color: #A2A7B5; font-weight: 500; }
+    .nav-item.inactive:hover { background: #FFFFFF06; }
+    .nav-arrow { color: #666A73; font-size: 12px; }
+
+    .faction-filters {
+      background: #151923;
+      border: 1px solid #2E3342;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .faction-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.12em; }
+    .clan-chips { display: flex; flex-direction: column; gap: 8px; }
+    .clan-row { display: flex; gap: 8px; }
+    .clan-chip {
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s;
+    }
+    .clan-chip.on { background: #FF6B001C; border-color: #FF6B0066; color: var(--text-accent); }
+    .clan-chip.off { background: #1A1F2A; border-color: #2E3342; color: #A2A7B5; }
+
+    .sidebar-footer { margin-top: auto; }
+    .reward-card {
+      background: #1A1F2A;
+      border: 1px solid #3A3F52;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .reward-tag { font-size: 12px; font-weight: 600; color: var(--text-accent); letter-spacing: 0.1em; }
+    .reward-title { font-family: 'Anton', sans-serif; font-size: 22px; color: #fff; }
+    .reward-copy { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+    .header-intro { display: flex; flex-direction: column; gap: 6px; }
+    .header-path { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.1em; }
+    .header-title { font-family: 'Anton', sans-serif; font-size: 42px; color: #fff; }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .search-shell {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #151923; border: 1px solid #2F3546; border-radius: 12px;
+      padding: 12px 14px; width: 320px; gap: 8px;
+    }
+    .search-shell input {
+      background: none; border: none; outline: none; color: var(--text-primary);
+      font-size: 14px; font-family: 'Inter', sans-serif; flex: 1;
+    }
+    .search-shell input::placeholder { color: var(--text-secondary); }
+    .search-icon { color: var(--text-secondary); font-size: 14px; }
+    .btn-live-orders {
+      display: flex; align-items: center; gap: 8px;
+      background: #FF6B001A; border: 1px solid #FF6B00AA; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; font-weight: 600; color: var(--text-accent);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-live-orders:hover { background: #FF6B0033; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .btn-cart {
+      display: flex; align-items: center; gap: 8px;
+      background: #1A1F2A; border: 1px solid #3A3F52; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; font-weight: 600; color: var(--text-primary);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-cart:hover { border-color: #FFFFFF33; }
+
+    /* Hero Deck */
+    .hero-deck {
+      display: flex;
+      gap: 18px;
+      height: 336px;
+    }
+
+    .hero-story {
+      width: 560px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #161922 0%, #232A3A 58%, #130E0A 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 16px 28px #000000AA;
+    }
+    .hero-story-copy { display: flex; flex-direction: column; gap: 14px; }
+    .hero-story-eyebrow { font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.12em; }
+    .hero-story-tag { background: #FF6B001A; border: 1px solid #FF6B0066; border-radius: 8px; padding: 4px 10px; display: inline-block; font-size: 12px; font-weight: 700; color: var(--orange); }
+    .hero-story-title { font-family: 'Anton', sans-serif; font-size: 52px; line-height: 0.92; color: #fff; }
+    .hero-story-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.45; max-width: 420px; }
+    .hero-story-actions { display: flex; gap: 12px; }
+    .btn-primary-hero {
+      background: var(--orange); color: #111; padding: 12px 20px;
+      border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; border: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary-hero:hover { opacity: 0.9; }
+    .btn-secondary-hero {
+      background: #FFFFFF0D; color: var(--text-primary); padding: 12px 20px;
+      border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+      border: 1px solid #FFFFFF1A; transition: all 0.2s;
+    }
+    .btn-secondary-hero:hover { border-color: #FFFFFF33; }
+
+    .hero-commerce {
+      flex: 1;
+      background: #12161FCC;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .commerce-top { display: flex; align-items: center; justify-content: space-between; }
+    .commerce-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.1em; }
+    .commerce-tag-live { background: #00E5FF12; border: 1px solid #00E5FF44; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--cyan); }
+
+    .bundle-showcase { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .anbu-set-label { font-family: 'Anton', sans-serif; font-size: 28px; color: #fff; }
+    .anbu-set-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+    .anbu-badge-row { display: flex; gap: 8px; margin-top: 8px; }
+    .anbu-badge {
+      background: #1A1F2A; border: 1px solid #2E3342; border-radius: 10px;
+      padding: 6px 12px; font-size: 11px; font-weight: 600; color: var(--text-muted);
+    }
+    .anbu-badge.highlight { background: #FF6B001A; border-color: #FF6B0066; color: var(--text-accent); }
+
+    /* Browse Controls */
+    .browse-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-stack { display: flex; flex-direction: column; gap: 10px; }
+    .filter-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.12em; }
+    .filter-chips { display: flex; gap: 10px; }
+    .filter-chip {
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s;
+    }
+    .filter-chip.active { background: #FF6B001C; border-color: #FF6B00AA; color: var(--text-accent); }
+    .filter-chip.inactive { background: #1A1F2A; border-color: #2E3342; color: #A2A7B5; }
+    .filter-chip.inactive:hover { border-color: #3A3F52; }
+    .control-meta { display: flex; gap: 10px; align-items: center; }
+    .sort-by {
+      display: flex; align-items: center; gap: 8px;
+      background: #171B24; border: 1px solid #303547; border-radius: 12px;
+      padding: 10px 14px; font-size: 13px; color: var(--text-primary); cursor: pointer;
+    }
+    .sync-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: #00E5FF12; border: 1px solid #00E5FF66; border-radius: 12px;
+      padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--cyan);
+    }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 1.5s infinite; }
+
+    /* Marketplace Deck */
+    .marketplace-deck {
+      display: flex;
+      gap: 18px;
+      flex: 1;
+    }
+
+    /* Product Area */
+    .product-area { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+    .collection-rails { display: flex; gap: 14px; }
+    .collection-card {
+      flex: 1; padding: 14px; border-radius: 18px;
+      border: 1px solid #2E3342; cursor: pointer; transition: all 0.2s;
+      background: #151923;
+    }
+    .collection-card:hover { border-color: #FF6B0066; }
+    .coll-eyebrow { font-size: 10px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 4px; }
+    .coll-title { font-family: 'Anton', sans-serif; font-size: 18px; color: #fff; }
+    .coll-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+    .coll-price { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--orange); margin-top: 8px; }
+
+    .product-grid { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .product-row { display: flex; gap: 14px; }
+    .product-card {
+      flex: 1; background: #151923; border: 1px solid #2E3342;
+      border-radius: 18px; padding: 14px; cursor: pointer; transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .product-card:hover { border-color: #FF6B0066; transform: translateY(-1px); }
+    .product-image {
+      height: 100px; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(135deg, #1a1f2e, #0a0a14);
+    }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; }
+    .product-eyebrow { font-size: 10px; font-weight: 600; color: var(--orange); letter-spacing: 0.08em; }
+    .product-name { font-family: 'Anton', sans-serif; font-size: 16px; color: #fff; }
+    .product-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .product-price { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--text-primary); }
+    .btn-add-sm {
+      background: #FF6B001A; border: 1px solid #FF6B0066; border-radius: 10px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--text-accent);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-add-sm:hover { background: #FF6B0033; }
+
+    /* Order Rail */
+    .order-rail { width: 286px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+    .order-summary-card {
+      background: #141924;
+      border: 1px solid #313748;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+      flex: 1;
+    }
+    .order-rail-title { font-family: 'Anton', sans-serif; font-size: 22px; color: #fff; }
+    .clan-cart-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.1em; }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid #FFFFFF08;
+    }
+    .cart-item-name { font-size: 13px; color: var(--text-primary); }
+    .cart-item-sub { font-size: 11px; color: var(--text-secondary); }
+    .cart-item-price { font-size: 14px; font-weight: 700; color: var(--text-primary); flex-shrink: 0; }
+    .cart-totals { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .cart-total-row { display: flex; justify-content: space-between; font-size: 13px; }
+    .cart-total-row .lbl { color: var(--text-secondary); }
+    .cart-total-row .val { color: var(--text-primary); font-weight: 600; }
+    .cart-grand { font-family: 'Anton', sans-serif; font-size: 28px; color: #fff; margin-top: 8px; }
+    .btn-order-now {
+      background: var(--orange); color: #111; width: 100%;
+      padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 800;
+      cursor: pointer; border: none; text-align: center; box-shadow: 0 8px 20px #FF6B0066;
+      transition: opacity 0.2s;
+    }
+    .btn-order-now:hover { opacity: 0.9; }
+
+    @media (max-width: 1460px) {
+      .screen { width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="screen">
+  <div class="streak streak-a"></div>
+  <div class="streak streak-b"></div>
+  <div class="streak streak-c"></div>
+  <div class="streak streak-d"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-section">
+      <div class="brand-eyebrow">KONOHA FOOD &amp; DRINKS</div>
+      <div class="brand-title">NINJA TOOLS<br>MARKET</div>
+      <div class="brand-copy">Premium merch, drinkware, and clan drops curated for the night shift in the hidden garden.</div>
+    </div>
+
+    <div class="live-pulse">
+      <div class="pulse-header">
+        <span class="pulse-label">LIVE PULSE</span>
+        <span class="pulse-count">24 clans online</span>
+      </div>
+      <div class="pulse-copy">Ember sale activated across hydration tools and ceremonial teaware.</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-item active"><span>Market Hall</span><span class="nav-arrow">NOW</span></div>
+      <div class="nav-item inactive"><span>Clan Drops</span><span class="nav-arrow">›</span></div>
+      <div class="nav-item inactive"><span>Hydration Gear</span><span class="nav-arrow">›</span></div>
+      <div class="nav-item inactive"><span>Night Garden Sets</span><span class="nav-arrow">›</span></div>
+      <div class="nav-item inactive"><span>Rewards &amp; Scrolls</span><span class="nav-arrow">›</span></div>
+    </div>
+
+    <div class="faction-filters">
+      <div class="faction-label">FACTION FILTERS</div>
+      <div class="clan-chips">
+        <div class="clan-row">
+          <div class="clan-chip on">Leaf Core</div>
+          <div class="clan-chip on">Anbu Black</div>
+        </div>
+        <div class="clan-row">
+          <div class="clan-chip off">Mist Wave</div>
+          <div class="clan-chip off">Sunset Ramen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="reward-card">
+        <div class="reward-tag">SCROLL PASS</div>
+        <div class="reward-title">UNLOCK 12% OFF</div>
+        <div class="reward-copy">Members with midnight garden status get first access to ember glassware.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="header-intro">
+        <div class="header-path">MARKETPLACE / NIGHT GARDEN</div>
+        <div class="header-title">NINJA TOOLS MARKET</div>
+      </div>
+      <div class="header-actions">
+        <div class="search-shell">
+          <input type="text" placeholder="Search gear, drops, clans...">
+          <span class="search-icon">⌕</span>
+        </div>
+        <div class="btn-live-orders">
+          <div class="live-dot"></div>
+          16 live orders
+        </div>
+        <div class="btn-cart">🛒 Cart (3)</div>
+      </div>
+    </div>
+
+    <!-- Hero Deck -->
+    <div class="hero-deck">
+      <div class="hero-story">
+        <div class="hero-story-copy">
+          <div class="hero-story-eyebrow">MIDNIGHT TOOLS DROP</div>
+          <div class="hero-story-tag">ANBU SET</div>
+          <div class="hero-story-title">GEAR FOR THE HIDDEN GARDEN</div>
+          <div class="hero-story-desc">Our forged-in-field collection. Hand-crafted tools, rare drinkware, and ceremonial gear curated for those who operate after dark. The ANBU set is our most awarded multi-item bundle.</div>
+        </div>
+        <div class="hero-story-actions">
+          <button class="btn-primary-hero">Shop Now</button>
+          <button class="btn-secondary-hero">View Bundle</button>
+        </div>
+      </div>
+      <div class="hero-commerce">
+        <div class="commerce-top">
+          <span class="commerce-label">FEATURED ITEMS</span>
+          <span class="commerce-tag-live">LIVE STOCK</span>
+        </div>
+        <div class="bundle-showcase">
+          <div class="anbu-set-label">ANBU NIGHT GARDEN KIT</div>
+          <div class="anbu-set-desc">The rare patrol-grade collection for those who prefer to shop when others sleep. Night-forged titanium drinkware, ceremonial seals, and clan sigil textiles.</div>
+          <div class="anbu-badge-row">
+            <div class="anbu-badge highlight">Limited</div>
+            <div class="anbu-badge">24 pcs left</div>
+            <div class="anbu-badge">Ships globally</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;">
+            <div>
+              <div style="font-size:11px;color:var(--text-secondary);">Bundle price</div>
+              <div style="font-family:Anton,sans-serif;font-size:36px;color:var(--orange);">$169</div>
+            </div>
+            <button class="btn-primary-hero">Add Bundle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browse Controls -->
+    <div class="browse-controls">
+      <div class="filter-stack">
+        <div class="filter-label">BROWSE BY CLAN ENERGY</div>
+        <div class="filter-chips">
+          <div class="filter-chip active">All Items</div>
+          <div class="filter-chip inactive">Collector</div>
+          <div class="filter-chip inactive">Tactical</div>
+          <div class="filter-chip inactive">Ceremonial</div>
+          <div class="filter-chip inactive">Teas &amp; Tinctures</div>
+        </div>
+      </div>
+      <div class="control-meta">
+        <div class="sort-by">Sort: Newest ▾</div>
+        <div class="sync-badge"><div class="sync-dot"></div>Live Sync</div>
+      </div>
+    </div>
+
+    <!-- Marketplace Deck -->
+    <div class="marketplace-deck">
+      <div class="product-area">
+        <div class="collection-rails">
+          <div class="collection-card">
+            <div class="coll-eyebrow">COLLECTOR</div>
+            <div class="coll-title">Collector Capsules</div>
+            <div class="coll-sub">Limited edition sealed capsules from 7 clans.</div>
+            <div class="coll-price">$42</div>
+          </div>
+          <div class="collection-card">
+            <div class="coll-eyebrow">TACTICAL</div>
+            <div class="coll-title">Tropical Utility</div>
+            <div class="coll-sub">Field-grade tools for the night garden route.</div>
+            <div class="coll-price">$56</div>
+          </div>
+          <div class="collection-card">
+            <div class="coll-eyebrow">CEREMONIAL</div>
+            <div class="coll-title">Ceremony Shell</div>
+            <div class="coll-sub">Ritual teaware from the Mist Wave heritage line.</div>
+            <div class="coll-price">$89</div>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <div class="product-row">
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Agave Ninja Skin" onerror="this.style.background='linear-gradient(135deg,#1a1f2e,#0a0a14)'">
+              </div>
+              <div class="product-eyebrow">CLAN DROP</div>
+              <div class="product-name">Agave Ninja Skin</div>
+              <div class="product-desc">Hand-glazed matte ceramic with heat sigil.</div>
+              <div class="product-footer">
+                <div class="product-price">$38</div>
+                <button class="btn-add-sm">+ Add</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Curry Lacquer Hopper" onerror="this.style.background='linear-gradient(135deg,#1a2a1a,#0a140a)'">
+              </div>
+              <div class="product-eyebrow">HYDRATION</div>
+              <div class="product-name">Curry Lacquer Hopper</div>
+              <div class="product-desc">Insulated field flask with clan embossing.</div>
+              <div class="product-footer">
+                <div class="product-price">$44</div>
+                <button class="btn-add-sm">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-row">
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1583864697784-a0efc8379f70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Asbu Chakra Handle" onerror="this.style.background='linear-gradient(135deg,#2a1a2a,#14001a)'">
+              </div>
+              <div class="product-eyebrow">COLLECTOR</div>
+              <div class="product-name">Asbu Chakra Handle</div>
+              <div class="product-desc">Midnight-forged bamboo and lacquer blend.</div>
+              <div class="product-footer">
+                <div class="product-price">$68</div>
+                <button class="btn-add-sm">+ Add</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Fennel Bonsai Drop" onerror="this.style.background='linear-gradient(135deg,#1a2a2a,#0a1414)'">
+              </div>
+              <div class="product-eyebrow">CEREMONY</div>
+              <div class="product-name">Fennel Bonsai Drop</div>
+              <div class="product-desc">Woven basket with ceremonial herb selection.</div>
+              <div class="product-footer">
+                <div class="product-price">$54</div>
+                <button class="btn-add-sm">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Rail -->
+      <div class="order-rail">
+        <div class="order-summary-card">
+          <div class="clan-cart-label">CLAN CART</div>
+          <div class="cart-grand">$246</div>
+
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-name">Anbu Night Garden Kit</div>
+                <div class="cart-item-sub">Bundle × 1</div>
+              </div>
+              <div class="cart-item-price">$169</div>
+            </div>
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-name">Ember Glass Explorer</div>
+                <div class="cart-item-sub">Collector × 1</div>
+              </div>
+              <div class="cart-item-price">$43</div>
+            </div>
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-name">Mist Seal Kit</div>
+                <div class="cart-item-sub">Ceremony × 1</div>
+              </div>
+              <div class="cart-item-price">$34</div>
+            </div>
+          </div>
+
+          <div class="cart-totals">
+            <div class="cart-total-row"><span class="lbl">Subtotal</span><span class="val">$246</span></div>
+            <div class="cart-total-row"><span class="lbl">Scroll discount</span><span class="val" style="color:#9BFFCB;">−$29</span></div>
+            <div class="cart-total-row"><span class="lbl">Clan delivery</span><span class="val">Free</span></div>
+          </div>
+
+          <button class="btn-order-now">Proceed to Shrine Delivery →</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+</div>
+</body>
+</html>

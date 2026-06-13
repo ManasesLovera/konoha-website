@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Checkout – Konoha Food & Drinks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #FF6B00;
+      --cyan: #00E5FF;
+      --text-primary: #F5F5F7;
+      --text-secondary: #8E8E93;
+      --border: #3A3F52;
+    }
+
+    html {
+      background: #0D0E13;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100%;
+      padding: 40px 20px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body { margin: 0; }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: linear-gradient(180deg, #0D0E13 0%, #191D28 100%);
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ambient glows */
+    .glow-top {
+      position: absolute; width: 232px; height: 232px; border-radius: 50%;
+      background: radial-gradient(circle, #00E5FF55 0%, #00E5FF00 70%);
+      filter: blur(56px); top: 6px; left: 156px;
+      pointer-events: none;
+    }
+    .glow-fire {
+      position: absolute; width: 212px; height: 212px; border-radius: 50%;
+      background: radial-gradient(circle, #FF6B0047 0%, #FF6B0000 70%);
+      filter: blur(52px); top: 650px; left: 8px;
+      pointer-events: none;
+    }
+    .streak-cyan {
+      position: absolute; width: 176px; height: 3px; border-radius: 999px;
+      background: #00E5FF88; filter: blur(18px);
+      top: 124px; left: 210px; transform: rotate(-9deg);
+      pointer-events: none;
+    }
+    .streak-fire {
+      position: absolute; width: 156px; height: 4px; border-radius: 999px;
+      background: #FF6B0099; filter: blur(18px);
+      top: 304px; left: 24px; transform: rotate(7deg);
+      pointer-events: none;
+    }
+
+    /* Main column */
+    .main-column {
+      position: absolute;
+      top: 22px; left: 20px;
+      width: 390px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 6px; }
+    .mission-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: #171C28CC; border: 1px solid #00E5FF88;
+      border-radius: 999px; padding: 8px 12px;
+      backdrop-filter: blur(20px); width: fit-content;
+    }
+    .live-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #9BFFCB; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .live-badge-text { font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 0.06em; }
+    .screen-title { font-family: 'Anton', sans-serif; font-size: 30px; color: var(--text-primary); letter-spacing: 0.01em; }
+    .screen-subtitle { font-size: 13px; color: var(--text-secondary); }
+
+    .profile-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #202532CC; border: 1px solid var(--border);
+      border-radius: 999px; padding: 10px 12px;
+      backdrop-filter: blur(20px);
+    }
+    .avatar-ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(180deg, #FF6B00 0%, #FFB36B 100%);
+      border: 1px solid #FFFFFF22; flex-shrink: 0;
+    }
+    .profile-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+
+    /* Address Card */
+    .address-card {
+      background: #222530CC;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 12px 24px #00000066;
+    }
+    .address-header { display: flex; align-items: center; justify-content: space-between; }
+    .address-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.06em; }
+    .eta-tag {
+      display: flex; align-items: center; gap: 8px;
+      background: #2A2130CC; border: 1px solid #FF6B00AA;
+      border-radius: 999px; padding: 8px 10px;
+    }
+    .eta-icon { font-size: 12px; }
+    .eta-text { font-size: 12px; font-weight: 600; color: #FFD5B5; }
+    .address-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .address-detail { font-size: 12px; color: var(--text-secondary); }
+
+    /* Mission Progress Card */
+    .progress-card {
+      background: #1A1E29D9;
+      border: 1px solid #00E5FF88;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 0 0 1px #00E5FF22, 0 18px 18px #00E5FF22;
+    }
+
+    /* Route Preview */
+    .route-preview {
+      background: linear-gradient(180deg, #11151E 0%, #1B2331 100%);
+      border: 1px solid #FFFFFF0F;
+      border-radius: 20px;
+      height: 154px;
+      position: relative;
+      overflow: hidden;
+    }
+    .route-glow-left {
+      position: absolute; width: 92px; height: 92px; border-radius: 50%;
+      background: radial-gradient(circle, #FF6B0038 0%, #FF6B0000 70%);
+      filter: blur(22px); top: 28px; left: 18px;
+    }
+    .route-glow-right {
+      position: absolute; width: 86px; height: 86px; border-radius: 50%;
+      background: radial-gradient(circle, #00E5FF38 0%, #00E5FF00 70%);
+      filter: blur(22px); top: 82px; left: 264px;
+    }
+    .route-svg {
+      position: absolute; top: 46px; left: 38px;
+    }
+    .route-status-strip {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .route-status-left { font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 0.06em; }
+    .route-status-right { font-size: 11px; color: #9BFFCB; }
+
+    /* Pin markers */
+    .pin {
+      position: absolute; border-radius: 50%;
+      border: 2px solid #FFFFFF55;
+    }
+    .pin-start { width: 16px; height: 16px; background: var(--orange); box-shadow: 0 0 12px #FF6B0077; top: 110px; left: 34px; }
+    .pin-rider { width: 18px; height: 18px; background: var(--cyan); box-shadow: 0 0 14px #00E5FF77; top: 74px; left: 168px; }
+    .pin-dest { width: 18px; height: 18px; background: #fff; box-shadow: 0 0 12px #FFFFFF55; border: 2px solid var(--cyan); top: 92px; left: 308px; }
+
+    /* Mission Steps */
+    .mission-steps { display: flex; flex-direction: column; gap: 10px; }
+    .step-row { display: flex; align-items: center; gap: 12px; }
+    .step-badge {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .step-badge.done { background: var(--orange); color: #111; }
+    .step-badge.active { background: var(--cyan); color: #111; box-shadow: 0 0 12px #00E5FF55; }
+    .step-badge.pending { background: #222736; color: #666A73; border: 1px solid #3A3F52; }
+    .step-info { flex: 1; }
+    .step-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .step-sub { font-size: 11px; color: var(--text-secondary); }
+    .step-tag {
+      padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .step-tag.active-tag { background: #00E5FF1A; border: 1px solid #00E5FF66; color: var(--cyan); }
+    .step-tag.done-tag { background: #9BFFCB1A; border: 1px solid #9BFFCB44; color: #9BFFCB; font-size: 9px; }
+
+    /* Order Summary */
+    .order-summary {
+      background: #222530CC;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      backdrop-filter: blur(22px);
+    }
+    .summary-header { display: flex; align-items: center; justify-content: space-between; }
+    .summary-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .summary-count { font-size: 11px; font-weight: 600; color: var(--orange); }
+    .summary-item { display: flex; align-items: center; justify-content: space-between; }
+    .summary-item-left { display: flex; align-items: center; gap: 10px; }
+    .item-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+    .item-name { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+    .item-price { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .more-items { font-size: 11px; color: var(--text-secondary); }
+    .total-row-compact { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid #FFFFFF08; }
+    .total-lbl { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .total-val { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--text-primary); }
+
+    /* CTA Area */
+    .cta-area {
+      position: absolute;
+      bottom: 64px; left: 20px;
+      width: 390px;
+    }
+    .cta-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, #FF7A1A 0%, #FF5600 55%, #FF8D3B 100%);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 22px #FF6B0055, 0 1px 0 #FFFFFF22;
+      cursor: pointer; width: 100%;
+    }
+    .cta-copy { display: flex; flex-direction: column; gap: 2px; }
+    .cta-label { font-family: 'Anton', sans-serif; font-size: 22px; color: #121214; }
+    .cta-sublabel { font-size: 11px; font-weight: 600; color: #27160B; }
+    .cta-price { font-size: 15px; font-weight: 800; color: #121214; }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: absolute;
+      bottom: 12px; left: 25px;
+      width: 380px;
+      height: 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #1A1E29E6;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 14px;
+      backdrop-filter: blur(28px);
+      box-shadow: 0 12px 22px #00000055;
+    }
+    .dock-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      width: 64px; cursor: pointer;
+    }
+    .dock-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dock-dot.active { width: 10px; height: 10px; background: var(--cyan); box-shadow: 0 0 10px #00E5FF55; }
+    .dock-dot.inactive { background: #616673; }
+    .dock-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+    .dock-label.active { font-weight: 700; color: var(--text-primary); }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="glow-top"></div>
+  <div class="glow-fire"></div>
+  <div class="streak-cyan"></div>
+  <div class="streak-fire"></div>
+
+  <!-- Main Column -->
+  <div class="main-column">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="mission-badge">
+          <div class="live-badge-dot"></div>
+          <span class="live-badge-text">LIVE TRACK</span>
+        </div>
+        <div class="screen-title">MISSION CHECKOUT</div>
+        <div class="screen-subtitle">Leaf Village to your gate in 12 min</div>
+      </div>
+      <div class="profile-pill">
+        <div class="avatar-ring"></div>
+        <span class="profile-name">Hinata</span>
+      </div>
+    </div>
+
+    <!-- Drop Address Card -->
+    <div class="address-card">
+      <div class="address-header">
+        <span class="address-label">DELIVERY SCROLL</span>
+        <div class="eta-tag">
+          <span class="eta-icon">⏱</span>
+          <span class="eta-text">12 MIN ETA</span>
+        </div>
+      </div>
+      <div class="address-title">Tower 7, Hidden Leaf Residence</div>
+      <div class="address-detail">Extra spicy sauce, no onions, call on arrival</div>
+    </div>
+
+    <!-- Mission Progress Card -->
+    <div class="progress-card">
+      <div class="route-preview">
+        <div class="route-glow-left"></div>
+        <div class="route-glow-right"></div>
+
+        <!-- Route path SVG -->
+        <svg class="route-svg" width="290" height="98" viewBox="0 0 290 98" fill="none">
+          <defs>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="290" y2="0">
+              <stop offset="0%" stop-color="#FF6B00"/>
+              <stop offset="100%" stop-color="#00E5FF"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0 64 C 60 64, 80 20, 130 28 C 180 36, 200 70, 250 46" stroke="url(#routeGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="pin pin-start"></div>
+        <div class="pin pin-rider"></div>
+        <div class="pin pin-dest"></div>
+
+        <div class="route-status-strip">
+          <span class="route-status-left">KONOHA CHANNEL</span>
+          <span class="route-status-right">KONOHA-EN-ROUTE</span>
+        </div>
+      </div>
+
+      <!-- Mission Steps -->
+      <div class="mission-steps">
+        <div class="step-row">
+          <div class="step-badge done">D</div>
+          <div class="step-info">
+            <div class="step-title">D-RANK</div>
+            <div class="step-sub">Order placed</div>
+          </div>
+          <div class="step-tag done-tag">DONE</div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge done">C</div>
+          <div class="step-info">
+            <div class="step-title">C-RANK</div>
+            <div class="step-sub">Kitchen Awakened</div>
+          </div>
+          <div class="step-tag done-tag">DONE</div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge active">B</div>
+          <div class="step-info">
+            <div class="step-title">B-RANK</div>
+            <div class="step-sub">Courier in active shipping</div>
+          </div>
+          <div class="step-tag active-tag">ACTIVE</div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge pending">S</div>
+          <div class="step-info">
+            <div class="step-title">S-RANK</div>
+            <div class="step-sub">Arrival &amp; handoff turnoff</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary Compact -->
+    <div class="order-summary">
+      <div class="summary-header">
+        <span class="summary-title">Summoning Scroll</span>
+        <span class="summary-count">3 ITEMS</span>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-left">
+          <div class="item-dot"></div>
+          <span class="item-name">Hokage Burger</span>
+        </div>
+        <span class="item-price">$18.00</span>
+      </div>
+      <div class="more-items">+2 more items hidden in scroll drawer</div>
+      <div class="total-row-compact">
+        <span class="total-lbl">Total with village tax</span>
+        <span class="total-val">$34.00</span>
+      </div>
+    </div>
+
+  </div><!-- /main-column -->
+
+  <!-- CTA Area -->
+  <div class="cta-area">
+    <div class="cta-btn">
+      <div class="cta-copy">
+        <div class="cta-label">ORDER NOW</div>
+        <div class="cta-sublabel">Shimmer sweep on tap</div>
+      </div>
+      <div class="cta-price">PAY $34.00</div>
+    </div>
+  </div>
+
+  <!-- Bottom Dock -->
+  <div class="bottom-dock">
+    <div class="dock-item">
+      <div class="dock-dot inactive"></div>
+      <span class="dock-label">Home</span>
+    </div>
+    <div class="dock-item">
+      <div class="dock-dot inactive"></div>
+      <span class="dock-label">Counter</span>
+    </div>
+    <div class="dock-item" style="background:#112730;border-radius:999px;border:1px solid #00E5FF88;">
+      <div class="dock-dot active"></div>
+      <span class="dock-label active">Track</span>
+    </div>
+    <div class="dock-item">
+      <div class="dock-dot inactive"></div>
+      <span class="dock-label">Market</span>
+    </div>
+    <div class="dock-item">
+      <div class="dock-dot inactive"></div>
+      <span class="dock-label">Profile</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

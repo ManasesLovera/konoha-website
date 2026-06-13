@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konoha Food & Drinks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(180deg, #0C0D12 0%, #181B24 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      color: #F5F5F7;
+      padding: 40px 20px;
+    }
+    .logo { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+    .brand-seal {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(180deg, #FFB347 0%, #FF6B00 100%);
+      box-shadow: 0 6px 14px #FF6B004D;
+      border: 1px solid #FFD38A66;
+      flex-shrink: 0;
+    }
+    .brand-text .eyebrow { font-family: 'Anton', sans-serif; font-size: 13px; color: #FFD9B3; letter-spacing: 0.08em; }
+    .brand-text .name { font-family: 'Anton', sans-serif; font-size: 32px; color: #F5F5F7; }
+    h2 { font-family: 'Anton', sans-serif; font-size: 24px; color: #8E8E93; margin-bottom: 24px; letter-spacing: 0.05em; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 680px; width: 100%; }
+    .card {
+      display: block; text-decoration: none;
+      background: #171A22CC;
+      border: 1px solid #FFFFFF1A;
+      border-radius: 20px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .card:hover { border-color: #FF6B00AA; transform: translateY(-2px); }
+    .card .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #FF6B00; margin-bottom: 8px; }
+    .card .title { font-family: 'Anton', sans-serif; font-size: 22px; color: #F5F5F7; margin-bottom: 6px; }
+    .card .desc { font-size: 13px; color: #8E8E93; line-height: 1.4; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 4px 8px; border-radius: 99px; margin-top: 12px;
+    }
+    .badge.desktop { background: #FF6B001F; color: #FFD5B5; border: 1px solid #FF6B00AA; }
+    .badge.mobile { background: #00E5FF12; color: #7EDCF2; border: 1px solid #00E5FF66; }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <div class="brand-seal"></div>
+    <div class="brand-text">
+      <div class="eyebrow">KONOHA FOOD & DRINKS</div>
+      <div class="name">KONOHA UI</div>
+    </div>
+  </div>
+  <h2>SELECT A SCREEN</h2>
+  <div class="grid">
+    <a class="card" href="ichiraku-counter.html">
+      <div class="tag">WEB APP</div>
+      <div class="title">ICHIRAKU COUNTER</div>
+      <div class="desc">Full-service restaurant counter with menu, cocktails, and booth reservation.</div>
+      <span class="badge desktop">Desktop 1440px</span>
+    </a>
+    <a class="card" href="ninja-tools-market.html">
+      <div class="tag">MARKETPLACE</div>
+      <div class="title">NINJA TOOLS MARKET</div>
+      <div class="desc">Premium merch, drinkware, and clan drops for the night shift.</div>
+      <span class="badge desktop">Desktop 1440px</span>
+    </a>
+    <a class="card" href="mission-checkout.html">
+      <div class="tag">MOBILE</div>
+      <div class="title">MISSION CHECKOUT</div>
+      <div class="desc">Live delivery tracking with mission-style progress steps.</div>
+      <span class="badge mobile">Mobile 430px</span>
+    </a>
+    <a class="card" href="konoha-home.html">
+      <div class="tag">MOBILE</div>
+      <div class="title">KONOHA HOME</div>
+      <div class="desc">Mobile home screen with featured drops, delivery, and lounge access.</div>
+      <span class="badge mobile">Mobile 430px</span>
+    </a>
+  </div>
+</body>
+</html>
